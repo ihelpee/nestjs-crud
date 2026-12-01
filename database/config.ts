@@ -17,4 +17,7 @@ export const createDbConfig = (type: DatabaseType) => ({
   entities: [join(process.cwd(), 'integration', './**/*.entity{.ts,.js}')],
   migrationsTableName: 'migrations',
   migrations: [`${join(__dirname, 'migrations')}/*`],
+  // MySQL 8 com caching_sha2_password: o mysql2 3.x exige aceitar a chave pública do servidor
+  // em conexões sem TLS. Só vale para o banco de testes (127.0.0.1 no CI).
+  ...(type === DatabaseType.MYSQL ? { extra: { allowPublicKeyRetrieval: true } } : {}),
 });
