@@ -30,7 +30,7 @@
     "test:postgres": "yarn db:prepare:typeorm && yarn test",
     "test:mysql": "yarn db:prepare:typeorm:mysql && TYPEORM_CONNECTION=mysql yarn test",
     "test:mikro": "npx jest --runInBand -c=jest.config.js packages/crud-mikroorm --verbose",
-    "test:mongoose": "npx jest --runInBand -c=packages/crud-mongoose/jest.config.js packages/crud-mongoose --verbose"
+    "test:mongoose": "npx jest --runInBand -c=packages/crud-mongoose/jest.config.cjs packages/crud-mongoose --verbose"
   },
   "keywords": [
     "nestjs",
