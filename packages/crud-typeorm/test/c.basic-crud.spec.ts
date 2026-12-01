@@ -1,3 +1,4 @@
+import { uniqueCompanyName, uniqueDomain } from '../../../database/seeds/factories/unique';
 import { Controller, INestApplication } from '@nestjs/common';
 import { APP_FILTER } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
@@ -330,8 +331,8 @@ describe('#crud-typeorm', () => {
         await request(server)
           .post('/companies')
           .send({
-            name: faker.company.name(),
-            domain: faker.internet.domainName(),
+            name: uniqueCompanyName(),
+            domain: uniqueDomain(),
             description: faker.lorem.sentence(),
           })
           .expect(201);
@@ -339,8 +340,8 @@ describe('#crud-typeorm', () => {
         await request(server)
           .post('/companies?include_deleted=1')
           .send({
-            name: faker.company.name(),
-            domain: faker.internet.domainName(),
+            name: uniqueCompanyName(),
+            domain: uniqueDomain(),
             description: faker.lorem.sentence(),
             deletedAt: new Date(),
           })
@@ -414,8 +415,8 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/companies')
           .send({
-            name: faker.company.name(),
-            domain: faker.internet.domainName(),
+            name: uniqueCompanyName(),
+            domain: uniqueDomain(),
             description: faker.lorem.sentence(),
           })
           .expect(201);
@@ -430,8 +431,8 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/companies')
           .send({
-            name: faker.company.name(),
-            domain: faker.internet.domainName(),
+            name: uniqueCompanyName(),
+            domain: uniqueDomain(),
             description: faker.lorem.sentence(),
           })
           .expect(201);
@@ -468,7 +469,7 @@ describe('#crud-typeorm', () => {
       it('should return saved entity', async () => {
         const dto = {
           name: 'test0',
-          domain: faker.internet.domainName(),
+          domain: uniqueDomain(),
         };
         const res = await request(server).post('/companies').send(dto);
         expect(res.status).toBe(201);
@@ -514,11 +515,11 @@ describe('#crud-typeorm', () => {
           bulk: [
             {
               name: 'test1',
-              domain: faker.internet.domainName(),
+              domain: uniqueDomain(),
             },
             {
               name: 'test2',
-              domain: faker.internet.domainName(),
+              domain: uniqueDomain(),
             },
           ],
         };
@@ -638,7 +639,7 @@ describe('#crud-typeorm', () => {
 
     describe('#replaceOneBase', () => {
       it('should create entity', async () => {
-        const dto = { name: 'updated0', domain: faker.internet.domainName() };
+        const dto = { name: 'updated0', domain: uniqueDomain() };
         const res = await request(server).put('/companies/333').send(dto);
         expect(res.status).toBe(200);
         expect(res.body.name).toBe('updated0');
@@ -661,8 +662,8 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/companies')
           .send({
-            name: faker.company.name(),
-            domain: faker.internet.domainName(),
+            name: uniqueCompanyName(),
+            domain: uniqueDomain(),
             description: faker.lorem.sentence(),
           })
           .expect(201);
@@ -675,8 +676,8 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/companies')
           .send({
-            name: faker.company.name(),
-            domain: faker.internet.domainName(),
+            name: uniqueCompanyName(),
+            domain: uniqueDomain(),
             description: faker.lorem.sentence(),
           })
           .expect(201);
@@ -691,8 +692,8 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/companies')
           .send({
-            name: faker.company.name(),
-            domain: faker.internet.domainName(),
+            name: uniqueCompanyName(),
+            domain: uniqueDomain(),
             description: faker.lorem.sentence(),
           })
           .expect(201);
@@ -705,8 +706,8 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/companies')
           .send({
-            name: faker.company.name(),
-            domain: faker.internet.domainName(),
+            name: uniqueCompanyName(),
+            domain: uniqueDomain(),
             description: faker.lorem.sentence(),
           })
           .expect(201);

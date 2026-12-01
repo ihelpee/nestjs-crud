@@ -1,14 +1,14 @@
+import { uniqueCompanyName, uniqueDomain, uniqueProjectName } from './unique';
 import { faker } from '@faker-js/faker';
 
 export const createCompany = () => ({
-  name: faker.company.name(),
-  // `domain` é UNIQUE: prefixo aleatório evita colisão entre inserções paralelas do seed
-  domain: `${faker.string.uuid()}.${faker.internet.domainName()}`,
+  name: uniqueCompanyName(),
+  domain: uniqueDomain(),
   description: faker.lorem.sentence(),
 });
 
 export const createProject = (companyId: number) => ({
-  name: faker.company.name(),
+  name: uniqueProjectName(),
   companyId,
   description: faker.lorem.sentence(),
   isActive: faker.datatype.boolean(),
