@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - maint/2.x
     paths:
       - "packages/**"
       - "yarn.lock"
@@ -68,7 +69,7 @@ jobs:
     name: Release
     runs-on: ubuntu-latest
     needs: test
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/maint/2.x'
     permissions:
       contents: write
       id-token: write
@@ -94,8 +95,8 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout master
-          git pull origin master --rebase
+          git checkout "$GITHUB_REF_NAME"
+          git pull origin "$GITHUB_REF_NAME" --rebase
 
       - name: Build the project
         run: yarn build
@@ -103,7 +104,9 @@ jobs:
       - name: Publish to NPM
         run: |
           echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > .npmrc
-          npx lerna publish --conventional-commits --yes --no-verify-access --force-publish
+          # master publica como latest; a linha 2.x publica com dist-tag v2 para não sobrescrever latest
+          if [ "$GITHUB_REF_NAME" = "master" ]; then DIST_TAG=""; else DIST_TAG="--dist-tag v2"; fi
+          npx lerna publish --conventional-commits --yes --no-verify-access --force-publish $DIST_TAG
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
