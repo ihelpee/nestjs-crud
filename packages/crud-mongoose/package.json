@@ -1,7 +1,7 @@
 {
   "name": "@ihelpee/crud-mongoose",
   "description": "NestJs CRUD for RESTful APIs - Mongoose",
-  "version": "2.5.1",
+  "version": "3.0.0",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -57,7 +57,7 @@
     "mongoose": "^7.0.0 || ^8.0.0"
   },
   "devDependencies": {
-    "@ihelpee/crud": "^2.5.1",
+    "@ihelpee/crud": "^3.0.0",
     "@nestjs/mongoose": "^12.0.2",
     "@nestjs/testing": "^12.6.3",
     "@types/jest": "^30.0.0",
