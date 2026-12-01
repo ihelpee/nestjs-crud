@@ -1,7 +1,7 @@
 {
   "name": "@ihelpee/crud",
   "description": "NestJs CRUD for RESTful APIs",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -51,15 +51,15 @@
     "build": "npx tsc -b"
   },
   "dependencies": {
-    "@ihelpee/crud-request": "^3.0.0",
-    "@ihelpee/crud-util": "^3.0.0",
+    "@ihelpee/crud-request": "^3.0.1",
+    "@ihelpee/crud-util": "^3.0.1",
     "deepmerge": "^3.2.0"
   },
   "peerDependencies": {
-    "class-transformer": "*",
-    "class-validator": "*",
     "@nestjs/common": "^12.0.0",
     "@nestjs/swagger": "^12.0.0",
+    "class-transformer": "*",
+    "class-validator": "*",
     "rxjs": "^7.8.1"
   },
   "gitHead": "fc5f01a8facd35d47b91f5164849303c7bf498c2"

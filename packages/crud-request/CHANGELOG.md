@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.1](https://github.com/ihelpee/nestjs-crud/compare/v3.0.0...v3.0.1) (2026-12-01)
+
+### Bug Fixes
+
+- declara dependências internas e peers faltantes nos pacotes ([0d1eacf](https://github.com/ihelpee/nestjs-crud/commit/0d1eacf21e96c18d56a2f9b44bc386f07c7a5c30))
+
 # [3.0.0](https://github.com/ihelpee/nestjs-crud/compare/v2.5.1...v3.0.0) (2026-12-01)
 
 - feat!: suporte ao NestJS 12, TypeScript 6 e ESM ([be0bec8](https://github.com/ihelpee/nestjs-crud/commit/be0bec89b3999c622b2bffaf3eb6c24bfa6ea708))

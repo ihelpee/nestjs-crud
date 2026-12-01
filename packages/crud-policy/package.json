@@ -1,7 +1,7 @@
 {
   "name": "@ihelpee/crud-policy",
   "description": "NestJs CRUD for RESTful APIs - policy",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -48,7 +48,7 @@
     "email": "a@ihelpee.com"
   },
   "dependencies": {
-    "@ihelpee/crud": "^3.0.0"
+    "@ihelpee/crud": "^3.0.1"
   },
   "scripts": {
     "build": "npx tsc -b"
