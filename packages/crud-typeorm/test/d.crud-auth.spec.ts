@@ -1,3 +1,4 @@
+import { uniqueCompanyName } from '../../../database/seeds/factories/unique';
 import {
   Controller,
   INestApplication,
@@ -164,7 +165,7 @@ describe('#crud-typeorm', () => {
         await server
           .post('/projects')
           .send({
-            name: faker.company.name(),
+            name: uniqueCompanyName(),
             description: 'foo',
             isActive: false,
             companyId: 10,
@@ -178,7 +179,7 @@ describe('#crud-typeorm', () => {
         const project = await server
           .post('/projects')
           .send({
-            name: faker.company.name(),
+            name: uniqueCompanyName(),
             description: 'foo',
             isActive: true,
             companyId: faker.number.int({ min: 1, max: 50 }),

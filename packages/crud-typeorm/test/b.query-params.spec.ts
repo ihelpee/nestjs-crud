@@ -1,3 +1,4 @@
+import { uniqueCompanyName, uniqueDomain, uniqueProjectName } from '../../../database/seeds/factories/unique';
 import { Controller, INestApplication } from '@nestjs/common';
 import { faker } from '@faker-js/faker';
 import { APP_FILTER } from '@nestjs/core';
@@ -278,7 +279,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with filter and or 2', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         for (let i = 0; i < 2; i++) {
           await request(server)
@@ -570,7 +571,7 @@ describe('#crud-typeorm', () => {
       const projects4 = () => request(server).get('/projects4');
 
       it('should return with search 1', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects2')
@@ -587,7 +588,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with search 2', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects2')
@@ -604,7 +605,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with search 3', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects2')
@@ -621,7 +622,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with search 4', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects2')
@@ -638,7 +639,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with search 5', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects2')
@@ -655,7 +656,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with search 6', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects2')
@@ -674,7 +675,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with search 7', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects2')
@@ -691,7 +692,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with search, 8', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects2')
@@ -712,7 +713,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with search 9', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects2')
@@ -794,7 +795,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with search 16', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects2')
@@ -816,7 +817,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with default filter, 1', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects3')
@@ -842,7 +843,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with default filter, 3', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         const resp = await request(server)
           .post('/projects4')
@@ -865,7 +866,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with eqL search operator', async () => {
-        const projectName = faker.company.name().toLowerCase();
+        const projectName = uniqueProjectName().toLowerCase();
 
         const resp = await request(server)
           .post('/projects4')
@@ -882,7 +883,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with neL search operator', async () => {
-        const projectName = faker.company.name();
+        const projectName = uniqueProjectName();
 
         await request(server)
           .post('/projects4')
@@ -930,7 +931,7 @@ describe('#crud-typeorm', () => {
         await request(server)
           .post('/companies')
           .send({
-            name: faker.company.name(),
+            name: uniqueCompanyName(),
             domain: uniqueDomain,
             description: faker.lorem.sentence(),
           })
@@ -1006,14 +1007,14 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with inL search operator', async () => {
-        const companyName = faker.company.name().toLowerCase();
+        const companyName = uniqueCompanyName().toLowerCase();
 
         for (let i = 0; i < 2; i++) {
           await request(server)
             .post('/companies')
             .send({
               name: `${companyName}${i}`,
-              domain: faker.internet.domainName(),
+              domain: uniqueDomain(),
               description: faker.lorem.sentence(),
             })
             .expect(201);
@@ -1033,7 +1034,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with notinL search operator', async () => {
-        const companyName = faker.company.name().toLowerCase();
+        const companyName = uniqueCompanyName().toLowerCase();
 
         const query = qb
           .search({ name: { $notinL: [`${companyName}999`, `${companyName}777`] } })
@@ -1043,7 +1044,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with custom customEqual search operator', async () => {
-        const projectName = faker.company.name().toLowerCase();
+        const projectName = uniqueProjectName().toLowerCase();
 
         const resp = await request(server)
           .post('/projects4')
@@ -1056,7 +1057,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with custom customArrayIn search operator', async () => {
-        const projectName = faker.company.name().toLowerCase();
+        const projectName = uniqueProjectName().toLowerCase();
 
         for (let i = 0; i < 3; i++) {
           await request(server)
