@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.5.2](https://github.com/ihelpee/nestjs-crud/compare/v2.5.1...v2.5.2) (2026-12-01)
+
+### Bug Fixes
+
+- patches de segurança para a linha 2.x (NestJS 11) ([04e3188](https://github.com/ihelpee/nestjs-crud/commit/04e3188f89cec92a1a2a5463cf71a7d693d0acb0))
+
 ## [2.5.1](https://github.com/ihelpee/nestjs-crud/compare/v2.5.0...v2.5.1) (2026-04-14)
 
 **Note:** Version bump only for package @ihelpee/crud-mongoose
