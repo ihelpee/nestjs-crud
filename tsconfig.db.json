@@ -1,0 +1,43 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@ihelpee/crud": [
+        "./packages/crud/lib"
+      ],
+      "@ihelpee/crud-typeorm": [
+        "./packages/crud-typeorm/lib"
+      ],
+      "@ihelpee/crud-request": [
+        "./packages/crud-request/lib"
+      ],
+      "@ihelpee/crud-util": [
+        "./packages/crud-util/lib"
+      ],
+      "@ihelpee/crud-policy": [
+        "./packages/crud-policy/lib"
+      ],
+      "@ihelpee/crud/*": [
+        "./packages/crud/lib/*"
+      ],
+      "@ihelpee/crud-typeorm/*": [
+        "./packages/crud-typeorm/lib/*"
+      ],
+      "@ihelpee/crud-request/*": [
+        "./packages/crud-request/lib/*"
+      ],
+      "@ihelpee/crud-util/*": [
+        "./packages/crud-util/lib/*"
+      ],
+      "@ihelpee/crud-policy/*": [
+        "./packages/crud-policy/lib/*"
+      ],
+      "@ihelpee/crud-mongoose": [
+        "./packages/crud-mongoose/lib"
+      ],
+      "@ihelpee/crud-mongoose/*": [
+        "./packages/crud-mongoose/lib/*"
+      ]
+    }
+  }
+}
