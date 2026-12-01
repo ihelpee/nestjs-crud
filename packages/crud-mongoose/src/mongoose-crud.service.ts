@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { Model, FilterQuery, UpdateQuery } from 'mongoose';
 import {
   CreateManyDto,
@@ -7,6 +7,14 @@ import {
   GetManyDefaultResponse,
 } from '@ihelpee/crud';
 import { ParsedRequestParams, QueryFilter } from '@ihelpee/crud-request';
+
+/** Escapa metacaracteres de regex: o valor do cliente deve ser tratado como texto */
+const escapeRegExp = (value: unknown): string => {
+  if (typeof value !== 'string') {
+    throw new BadRequestException('Text operators accept only string values');
+  }
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+};
 
 @Injectable()
 export class MongooseCrudService<T> extends CrudService<T> {
@@ -272,13 +280,13 @@ export class MongooseCrudService<T> extends CrudService<T> {
       case 'between':
         return { [actualField]: { $gte: value[0], $lte: value[1] } } as any;
       case 'starts':
-        return { [actualField]: { $regex: new RegExp(`^${value}`, 'i') } } as any;
+        return { [actualField]: { $regex: new RegExp(`^${escapeRegExp(value)}`, 'i') } } as any;
       case 'ends':
-        return { [actualField]: { $regex: new RegExp(`${value}$`, 'i') } } as any;
+        return { [actualField]: { $regex: new RegExp(`${escapeRegExp(value)}$`, 'i') } } as any;
       case 'cont':
-        return { [actualField]: { $regex: new RegExp(value, 'i') } } as any;
+        return { [actualField]: { $regex: new RegExp(escapeRegExp(value), 'i') } } as any;
       case 'excl':
-        return { [actualField]: { $not: { $regex: new RegExp(value, 'i') } } } as any;
+        return { [actualField]: { $not: { $regex: new RegExp(escapeRegExp(value), 'i') } } } as any;
       default:
         return { [actualField]: { $eq: value } } as any;
     }

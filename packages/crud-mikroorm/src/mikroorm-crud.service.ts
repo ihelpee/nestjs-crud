@@ -26,6 +26,7 @@ import {
   ObjectLiteral,
   objKeys,
 } from '@ihelpee/crud-util';
+import { escapeLike } from '@ihelpee/crud-util';
 import { ClassConstructor, plainToClass, plainToInstance } from 'class-transformer';
 
 export class MikroOrmCrudService<
@@ -370,13 +371,13 @@ export class MikroOrmCrudService<
       case '$gte':
         return { [field]: { $gte: value } }; // Greater than or equal
       case '$starts':
-        return { [field]: { $like: `${value}%` } }; // Starts with
+        return { [field]: { $like: `${escapeLike(value)}%` } }; // Starts with
       case '$ends':
-        return { [field]: { $like: `%${value}` } }; // Ends with
+        return { [field]: { $like: `%${escapeLike(value)}` } }; // Ends with
       case '$cont':
-        return { [field]: { $like: `%${value}%` } }; // Contains
+        return { [field]: { $like: `%${escapeLike(value)}%` } }; // Contains
       case '$excl':
-        return { [field]: { $notLike: `%${value}%` } }; // Not contains
+        return { [field]: { $notLike: `%${escapeLike(value)}%` } }; // Not contains
       case '$in':
         return { [field]: { $in: value } }; // In array
       case '$notin':
@@ -395,13 +396,13 @@ export class MikroOrmCrudService<
       case '$neL':
         return { [`LOWER(${field})`]: { $ne: value.toLowerCase() } }; // Case insensitive not equals
       case '$startsL':
-        return { [`LOWER(${field})`]: { $like: `${value.toLowerCase()}%` } }; // Case insensitive starts with
+        return { [`LOWER(${field})`]: { $like: `${escapeLike(value.toLowerCase())}%` } }; // Case insensitive starts with
       case '$endsL':
-        return { [`LOWER(${field})`]: { $like: `%${value.toLowerCase()}` } }; // Case insensitive ends with
+        return { [`LOWER(${field})`]: { $like: `%${escapeLike(value.toLowerCase())}` } }; // Case insensitive ends with
       case '$contL':
-        return { [`LOWER(${field})`]: { $like: `%${value.toLowerCase()}%` } }; // Case insensitive contains
+        return { [`LOWER(${field})`]: { $like: `%${escapeLike(value.toLowerCase())}%` } }; // Case insensitive contains
       case '$exclL':
-        return { [`LOWER(${field})`]: { $notLike: `%${value.toLowerCase()}%` } }; // Case insensitive not contains
+        return { [`LOWER(${field})`]: { $notLike: `%${escapeLike(value.toLowerCase())}%` } }; // Case insensitive not contains
       case '$contArr':
         return { [field]: { $contains: value } };
       case '$intersectsArr':

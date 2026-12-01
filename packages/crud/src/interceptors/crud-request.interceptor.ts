@@ -34,6 +34,9 @@ export class CrudRequestInterceptor
         const parser = RequestQueryParser.create();
 
         parser.parseQuery(req.query, crudOptions.operators?.custom);
+        if (crudOptions.query?.allowIncludeDeleted === false && parser.includeDeleted === 1) {
+          throw new RequestQueryException('includeDeleted is not allowed');
+        }
 
         let auth = null;
         if (!isNil(ctrlOptions)) {

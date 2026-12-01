@@ -37,8 +37,8 @@
   ],
   "devDependencies": {
     "@faker-js/faker": "9.9.0",
-    "@mikro-orm/cli": "6.4.3",
-    "@mikro-orm/postgresql": "6.4.3",
+    "@mikro-orm/cli": "^6.6.20",
+    "@mikro-orm/postgresql": "^6.6.20",
     "@nestjs/common": "11.1.6",
     "@nestjs/core": "11.1.6",
     "@nestjs/platform-express": "11.1.6",
@@ -79,5 +79,8 @@
     "type": "git",
     "url": "https://github.com/ihelpee/nestjs-crud"
   },
-  "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
+  "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610",
+  "resolutions": {
+    "picomatch": ">=2.3.2"
+  }
 }
