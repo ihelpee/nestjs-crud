@@ -104,9 +104,13 @@ jobs:
       - name: Publish to NPM
         run: |
           echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > .npmrc
-          # master publica como latest; a linha 2.x publica com dist-tag v2 para não sobrescrever latest
-          if [ "$GITHUB_REF_NAME" = "master" ]; then DIST_TAG=""; else DIST_TAG="--dist-tag v2"; fi
-          npx lerna publish --conventional-commits --yes --no-verify-access --force-publish $DIST_TAG
+          # master: bump automático e publicação como latest
+          # release/2.x: publica as versões já commitadas (sem novo bump) com dist-tag v2
+          if [ "$GITHUB_REF_NAME" = "master" ]; then
+            npx lerna publish --conventional-commits --yes --no-verify-access --force-publish
+          else
+            npx lerna publish from-package --yes --dist-tag v2
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
