@@ -27,6 +27,7 @@ import {
   isObject,
   isUndefined,
   objKeys,
+  escapeLike,
 } from '@ihelpee/crud-util';
 import { plainToClass, plainToInstance } from 'class-transformer';
 import {
@@ -1097,8 +1098,18 @@ export class TypeOrmCrudService<T> extends CrudService<T, DeepPartial<T>> {
     const i = ['mysql', 'mariadb'].includes(this.dbName) ? '`' : '"';
     const cols = field.split('.');
 
+    // o nome é interpolado no SQL: aceita somente identificadores seguros
+    if (!cols.every((col) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(col))) {
+      this.throwBadRequestException('Invalid field name');
+    }
+
     switch (cols.length) {
       case 1:
+        // campo simples precisa ser uma coluna da entidade
+        if (!this.entityColumns.includes(field)) {
+          this.throwBadRequestException(`Field "${field}" does not exist`);
+        }
+
         if (sort) {
           return `${this.alias}.${field}`;
         }
@@ -1169,22 +1180,22 @@ export class TypeOrmCrudService<T> extends CrudService<T, DeepPartial<T>> {
 
       case '$starts':
         str = `${field} LIKE :${param}`;
-        params = { [param]: `${cond.value}%` };
+        params = { [param]: `${escapeLike(cond.value)}%` };
         break;
 
       case '$ends':
         str = `${field} LIKE :${param}`;
-        params = { [param]: `%${cond.value}` };
+        params = { [param]: `%${escapeLike(cond.value)}` };
         break;
 
       case '$cont':
         str = `${field} LIKE :${param}`;
-        params = { [param]: `%${cond.value}%` };
+        params = { [param]: `%${escapeLike(cond.value)}%` };
         break;
 
       case '$excl':
         str = `${field} NOT LIKE :${param}`;
-        params = { [param]: `%${cond.value}%` };
+        params = { [param]: `%${escapeLike(cond.value)}%` };
         break;
 
       case '$in':
@@ -1227,22 +1238,22 @@ export class TypeOrmCrudService<T> extends CrudService<T, DeepPartial<T>> {
 
       case '$startsL':
         str = `LOWER(${field}) ${likeOperator} :${param}`;
-        params = { [param]: `${cond.value}%` };
+        params = { [param]: `${escapeLike(cond.value)}%` };
         break;
 
       case '$endsL':
         str = `LOWER(${field}) ${likeOperator} :${param}`;
-        params = { [param]: `%${cond.value}` };
+        params = { [param]: `%${escapeLike(cond.value)}` };
         break;
 
       case '$contL':
         str = `LOWER(${field}) ${likeOperator} :${param}`;
-        params = { [param]: `%${cond.value}%` };
+        params = { [param]: `%${escapeLike(cond.value)}%` };
         break;
 
       case '$exclL':
         str = `LOWER(${field}) NOT ${likeOperator} :${param}`;
-        params = { [param]: `%${cond.value}%` };
+        params = { [param]: `%${escapeLike(cond.value)}%` };
         break;
 
       case '$inL':

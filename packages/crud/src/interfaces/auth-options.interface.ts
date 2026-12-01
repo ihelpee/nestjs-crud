@@ -1,4 +1,4 @@
-import type { SCondition } from '@ihelpee/crud-request/lib/types/request-query.types';
+import type { SCondition } from '@ihelpee/crud-request';
 import type { ObjectLiteral } from '@ihelpee/crud-util';
 import type { ClassTransformOptions } from 'class-transformer';
 

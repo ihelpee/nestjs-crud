@@ -1,7 +1,7 @@
-import { PolicyActions } from '../constants';
-import { Policy } from '../types';
-import { isReadOrWriteAction, isReadAction, isManageAction } from './is';
-import { createManagePolicy, createReadPolicy, createWritePolicy } from './make-policy';
+import { PolicyActions } from '../constants/index.js';
+import { Policy } from '../types/index.js';
+import { isReadOrWriteAction, isReadAction, isManageAction } from './is.js';
+import { createManagePolicy, createReadPolicy, createWritePolicy } from './make-policy.js';
 
 export const validatePolicyWildcard = (
   userPolicies: string[],

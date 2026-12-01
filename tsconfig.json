@@ -2,6 +2,9 @@
   "compilerOptions": {
     "module": "commonjs",
     "declaration": true,
+    "strict": false,
+    "esModuleInterop": true,
+    "types": ["jest", "node", "supertest"],
     "noImplicitAny": false,
     "noUnusedLocals": false,
     "removeComments": true,
@@ -13,43 +16,42 @@
     "allowJs": false,
     "skipLibCheck": false,
     "composite": true,
-    "baseUrl": "./packages",
     "paths": {
       "@ihelpee/crud": [
-        "crud/src"
+        "./packages/crud/src"
       ],
       "@ihelpee/crud-typeorm": [
-        "crud-typeorm/src"
+        "./packages/crud-typeorm/src"
       ],
       "@ihelpee/crud-request": [
-        "crud-request/src"
+        "./packages/crud-request/src"
       ],
       "@ihelpee/crud-util": [
-        "crud-util/src"
+        "./packages/crud-util/src"
       ],
       "@ihelpee/crud-policy": [
-        "crud-policy/src"
+        "./packages/crud-policy/src"
       ],
       "@ihelpee/crud/*": [
-        "crud/src/*"
+        "./packages/crud/src/*"
       ],
       "@ihelpee/crud-typeorm/*": [
-        "crud-typeorm/src/*"
+        "./packages/crud-typeorm/src/*"
       ],
       "@ihelpee/crud-request/*": [
-        "crud-request/src/*"
+        "./packages/crud-request/src/*"
       ],
       "@ihelpee/crud-util/*": [
-        "crud-util/src/*"
+        "./packages/crud-util/src/*"
       ],
       "@ihelpee/crud-policy/*": [
-        "crud-policy/src/*"
+        "./packages/crud-policy/src/*"
       ],
       "@ihelpee/crud-mongoose": [
-        "crud-mongoose/src"
+        "./packages/crud-mongoose/src"
       ],
       "@ihelpee/crud-mongoose/*": [
-        "crud-mongoose/src/*"
+        "./packages/crud-mongoose/src/*"
       ]
     }
   }

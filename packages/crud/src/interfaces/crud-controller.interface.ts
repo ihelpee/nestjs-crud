@@ -1,5 +1,5 @@
-import { CreateManyDto, CrudRequest, GetManyDefaultResponse } from '../interfaces';
-import { CrudService } from '../services';
+import { CreateManyDto, CrudRequest, GetManyDefaultResponse } from '../interfaces/index.js';
+import { CrudService } from '../services/index.js';
 
 export interface CrudController<T> {
   service: CrudService<T>;

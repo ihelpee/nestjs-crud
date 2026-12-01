@@ -1,5 +1,5 @@
 import { UnauthorizedException } from '@nestjs/common';
-import type { GetResourceIdFromBody, GetResourceIdFromParams } from '../types';
+import type { GetResourceIdFromBody, GetResourceIdFromParams } from '../types/index.js';
 
 export enum Error {
   ID_MISMATCH = 'Requested id does not match',

@@ -13,14 +13,14 @@ import {
 } from '@ihelpee/crud-util';
 import { ClassTransformOptions } from 'class-transformer';
 
-import { RequestQueryException } from './exceptions';
+import { RequestQueryException } from './exceptions/index.js';
 import {
   CustomOperators,
   ParamsOptions,
   ParsedRequestParams,
   RequestQueryBuilderOptions,
-} from './interfaces';
-import { RequestQueryBuilder } from './request-query.builder';
+} from './interfaces/index.js';
+import { RequestQueryBuilder } from './request-query.builder.js';
 import {
   validateCondition,
   validateJoin,
@@ -29,7 +29,7 @@ import {
   validateSort,
   validateULID,
   validateUUID,
-} from './request-query.validator';
+} from './request-query.validator.js';
 import {
   ComparisonOperator,
   QueryExtra,
@@ -40,7 +40,7 @@ import {
   SCondition,
   SConditionAND,
   SFields,
-} from './types';
+} from './types/index.js';
 import { IParseOptions, parse } from 'qs';
 
 // tslint:disable:variable-name ban-types

@@ -1,6 +1,6 @@
 import { ObjectLiteral } from '@ihelpee/crud-util';
 import { ClassTransformOptions } from 'class-transformer';
-import { QueryFields, QueryFilter, QueryJoin, QuerySort, SCondition } from '../types';
+import { QueryFields, QueryFilter, QueryJoin, QuerySort, SCondition } from '../types/index.js';
 
 export interface ParsedRequestParams<EXTRA = {}> {
   fields: QueryFields;

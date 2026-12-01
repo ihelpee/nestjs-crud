@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { Model, FilterQuery, UpdateQuery } from 'mongoose';
 import {
   CreateManyDto,
@@ -7,6 +7,17 @@ import {
   GetManyDefaultResponse,
 } from '@ihelpee/crud';
 import { ParsedRequestParams, QueryFilter } from '@ihelpee/crud-request';
+
+/**
+ * Transforma o valor em literal de regex (escapa metacaracteres).
+ * Evita ReDoS e regex injection a partir de entrada do cliente.
+ */
+function escapeRegExp(value: unknown): string {
+  if (typeof value !== 'string') {
+    throw new BadRequestException('Text operators require a string value');
+  }
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 @Injectable()
 export class MongooseCrudService<T> extends CrudService<T> {
@@ -271,14 +282,17 @@ export class MongooseCrudService<T> extends CrudService<T> {
         return { [actualField]: { $ne: null } } as any;
       case 'between':
         return { [actualField]: { $gte: value[0], $lte: value[1] } } as any;
+      // operadores de texto: o valor é literal (escapado), nunca padrão de regex do cliente
       case 'starts':
-        return { [actualField]: { $regex: new RegExp(`^${value}`, 'i') } } as any;
+        return { [actualField]: { $regex: new RegExp(`^${escapeRegExp(value)}`, 'i') } } as any;
       case 'ends':
-        return { [actualField]: { $regex: new RegExp(`${value}$`, 'i') } } as any;
+        return { [actualField]: { $regex: new RegExp(`${escapeRegExp(value)}$`, 'i') } } as any;
       case 'cont':
-        return { [actualField]: { $regex: new RegExp(value, 'i') } } as any;
+        return { [actualField]: { $regex: new RegExp(escapeRegExp(value), 'i') } } as any;
       case 'excl':
-        return { [actualField]: { $not: { $regex: new RegExp(value, 'i') } } } as any;
+        return {
+          [actualField]: { $not: { $regex: new RegExp(escapeRegExp(value), 'i') } },
+        } as any;
       default:
         return { [actualField]: { $eq: value } } as any;
     }

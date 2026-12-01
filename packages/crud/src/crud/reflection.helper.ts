@@ -3,7 +3,7 @@ import * as CONSTANTS from '@nestjs/common/constants';
 import { ArgumentsHost } from '@nestjs/common';
 import { isFunction } from '@ihelpee/crud-util';
 
-import { MergedCrudOptions, AuthOptions } from '../interfaces';
+import { MergedCrudOptions, AuthOptions } from '../interfaces/index.js';
 import {
   CRUD_OPTIONS_METADATA,
   ACTION_NAME_METADATA,
@@ -13,8 +13,8 @@ import {
   CRUD_AUTH_OPTIONS_METADATA,
   CrudActions,
   BaseRouteName,
-} from '../constants';
-import { BaseRoute } from '../types';
+} from '../constants.js';
+import { BaseRoute } from '../types/index.js';
 
 const {
   CUSTOM_ROUTE_ARGS_METADATA = CONSTANTS['CUSTOM_ROUTE_ARGS_METADATA'],

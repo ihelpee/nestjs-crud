@@ -10,8 +10,8 @@ import {
   objKeys,
 } from '@ihelpee/crud-util';
 
-import { RequestQueryException } from './exceptions';
-import { CustomOperators, ParamsOptions } from './interfaces';
+import { RequestQueryException } from './exceptions/index.js';
+import { CustomOperators, ParamsOptions } from './interfaces/index.js';
 import {
   ComparisonOperator,
   CondOperator,
@@ -19,7 +19,7 @@ import {
   QueryFilter,
   QueryJoin,
   QuerySort,
-} from './types';
+} from './types/index.js';
 
 export const deprecatedComparisonOperatorsList = [
   'eq',

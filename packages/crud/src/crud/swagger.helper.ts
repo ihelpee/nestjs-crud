@@ -1,18 +1,24 @@
+import { optionalRequire } from '../optional-require.js';
 import { HttpStatus } from '@nestjs/common';
 import { RequestQueryBuilder } from '@ihelpee/crud-request';
 import { isString, objKeys } from '@ihelpee/crud-util';
-import type { MergedCrudOptions, ParamsOptions } from '../interfaces';
-import { safeRequire } from '../util';
-import { R } from './reflection.helper';
-import { SwaggerModels } from '.';
-import { BaseRouteName } from '../constants';
+import type { MergedCrudOptions, ParamsOptions } from '../interfaces/index.js';
+import { safeRequire } from '../util.js';
+import { R } from './reflection.helper.js';
+import { SwaggerModels } from './index.js';
+import { BaseRouteName } from '../constants.js';
 
-export const swagger = safeRequire('@nestjs/swagger', () => require('@nestjs/swagger'));
-export const swaggerConst = safeRequire('@nestjs/swagger/dist/constants', () =>
-  require('@nestjs/swagger/dist/constants'),
-);
+export const swagger = safeRequire('@nestjs/swagger', () => optionalRequire('@nestjs/swagger'));
+// `DECORATORS` é exportado pela entrada principal do @nestjs/swagger (inclusive v12, que não expõe
+// o subpath `dist/constants` no `exports`); o subpath é mantido apenas como fallback.
+export const swaggerConst =
+  swagger && swagger.DECORATORS
+    ? { DECORATORS: swagger.DECORATORS }
+    : safeRequire('@nestjs/swagger/dist/constants', () =>
+        optionalRequire('@nestjs/swagger/dist/constants'),
+      );
 export const swaggerPkgJson = safeRequire('@nestjs/swagger/package.json', () =>
-  require('@nestjs/swagger/package.json'),
+  optionalRequire('@nestjs/swagger/package.json'),
 );
 
 export class Swagger {
@@ -592,8 +598,9 @@ export class Swagger {
   }
 
   private static getSwaggerVersion(): number {
+    // major da versão (ex.: "12.6.3" -> 12)
     return swaggerPkgJson
-      ? parseInt(swaggerPkgJson.version[0], 10)
+      ? parseInt(String(swaggerPkgJson.version).split('.')[0], 10)
       : /* istanbul ignore next */ 3;
   }
 }

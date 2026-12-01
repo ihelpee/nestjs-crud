@@ -1,9 +1,9 @@
 import { RequestQueryBuilderOptions } from '@ihelpee/crud-request';
 
-import { AuthGlobalOptions } from './auth-options.interface';
-import { OperatorsOptions } from './operators-options.interface';
-import { ParamsOptions } from './params-options.interface';
-import { RoutesOptions } from './routes-options.interface';
+import { AuthGlobalOptions } from './auth-options.interface.js';
+import { OperatorsOptions } from './operators-options.interface.js';
+import { ParamsOptions } from './params-options.interface.js';
+import { RoutesOptions } from './routes-options.interface.js';
 
 export interface CrudGlobalConfig {
   queryParser?: RequestQueryBuilderOptions;

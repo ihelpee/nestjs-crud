@@ -1,4 +1,4 @@
-import type { BaseRouteName } from '../constants';
+import type { BaseRouteName } from '../constants.js';
 
 export interface RoutesOptions {
   exclude?: (BaseRouteName | keyof typeof BaseRouteName)[];

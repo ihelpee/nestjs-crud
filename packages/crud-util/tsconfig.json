@@ -2,8 +2,15 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "rootDir": "src",
-    "outDir": "lib"
+    "outDir": "lib",
+    "module": "nodenext",
+    "moduleResolution": "nodenext"
   },
-  "include": ["src"],
-  "exclude": ["lib"]
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "lib",
+    "src/**/*.d.ts"
+  ]
 }

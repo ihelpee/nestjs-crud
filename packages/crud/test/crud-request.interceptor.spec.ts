@@ -13,7 +13,7 @@ import {
 import { APP_GUARD, NestApplication } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
 import { RequestQueryBuilder } from '@ihelpee/crud-request';
-import * as supertest from 'supertest';
+import supertest from 'supertest';
 import { Crud, ParsedRequest, CrudAuth, Override } from '@ihelpee/crud';
 import { CrudRequestInterceptor } from '@ihelpee/crud';
 import { CrudRequest } from '@ihelpee/crud';

@@ -1,1 +1,1 @@
-export * from './mongoose-crud.service';
+export * from './mongoose-crud.service.js';

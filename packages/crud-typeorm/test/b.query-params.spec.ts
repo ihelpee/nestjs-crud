@@ -4,7 +4,7 @@ import { APP_FILTER } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RequestQueryBuilder } from '@ihelpee/crud-request';
-import * as request from 'supertest';
+import request from 'supertest';
 
 import { Company } from '../../../integration/crud-typeorm/companies';
 import { Note } from '../../../integration/crud-typeorm/notes';
@@ -238,7 +238,7 @@ describe('#crud-typeorm', () => {
       it('should throw status 400', async () => {
         const query = qb.setFilter({ field: 'invalid', operator: 'isnull' }).query();
         const res = await request(server).get('/companies').query(query);
-        expect(res.status).toBe(500);
+        expect(res.status).toBe(400);
       });
     });
 
@@ -779,7 +779,7 @@ describe('#crud-typeorm', () => {
       });
 
       it('should return with search 15', async () => {
-        const projectName = faker.lorem.word({ length: 32 });
+        const projectName = faker.lorem.word().slice(0, 32);
 
         const query = qb.search({ $or: [{ id: 9999 }], name: projectName }).query();
         const res = await projects2().query(query).expect(200);

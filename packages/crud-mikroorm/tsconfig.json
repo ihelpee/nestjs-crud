@@ -1,15 +1,29 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "rootDir": ".",
+    "rootDir": "src",
     "outDir": "lib",
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext"
   },
-  "include": ["src", "local"],
-  "exclude": ["lib"],
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "lib",
+    "src/**/*.d.ts",
+    "local"
+  ],
   "references": [
-    { "path": "../crud-util" },
-    { "path": "../crud-request" },
-    { "path": "../crud" }
+    {
+      "path": "../crud-util"
+    },
+    {
+      "path": "../crud-request"
+    },
+    {
+      "path": "../crud"
+    }
   ]
 }
