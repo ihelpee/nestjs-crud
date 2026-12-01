@@ -53,5 +53,14 @@
   "devDependencies": {
     "@ihelpee/crud": "^3.0.0"
   },
-  "gitHead": "fc5f01a8facd35d47b91f5164849303c7bf498c2"
+  "gitHead": "fc5f01a8facd35d47b91f5164849303c7bf498c2",
+  "dependencies": {
+    "@ihelpee/crud": "^3.0.0",
+    "@ihelpee/crud-request": "^3.0.0",
+    "@ihelpee/crud-util": "^3.0.0"
+  },
+  "peerDependencies": {
+    "class-transformer": "*",
+    "typeorm": "^0.3.0"
+  }
 }
