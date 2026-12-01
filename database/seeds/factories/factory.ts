@@ -2,7 +2,8 @@ import { faker } from '@faker-js/faker';
 
 export const createCompany = () => ({
   name: faker.company.name(),
-  domain: faker.internet.url(),
+  // `domain` é UNIQUE: prefixo aleatório evita colisão entre inserções paralelas do seed
+  domain: `${faker.string.uuid()}.${faker.internet.domainName()}`,
   description: faker.lorem.sentence(),
 });
 
