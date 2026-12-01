@@ -11,22 +11,22 @@ import {
   isUndefined,
   objKeys,
 } from '@ihelpee/crud-util';
-import * as deepmerge from 'deepmerge';
+import deepmerge from 'deepmerge';
 
-import { CrudRequestInterceptor, CrudResponseInterceptor } from '../interceptors';
-import { CrudOptions, CrudRequest, MergedCrudOptions } from '../interfaces';
-import { CrudConfigService } from '../module';
-import { R } from './reflection.helper';
-import { SerializeHelper } from './serialize.helper';
-import { Swagger } from './swagger.helper';
-import { Validation } from './validation.helper';
+import { CrudRequestInterceptor, CrudResponseInterceptor } from '../interceptors/index.js';
+import { CrudOptions, CrudRequest, MergedCrudOptions } from '../interfaces/index.js';
+import { CrudConfigService } from '../module/index.js';
+import { R } from './reflection.helper.js';
+import { SerializeHelper } from './serialize.helper.js';
+import { Swagger } from './swagger.helper.js';
+import { Validation } from './validation.helper.js';
 import {
   BaseRouteName,
   crudAuthActionsMap,
   CrudValidationGroups,
   getRouteSchema,
-} from '../constants';
-import type { BaseRoute } from '../types';
+} from '../constants.js';
+import type { BaseRoute } from '../types/index.js';
 
 export interface SwaggerModels {
   get?: any;

@@ -1,8 +1,8 @@
 import { RequestQueryBuilder } from '@ihelpee/crud-request';
 import { isObjectFull } from '@ihelpee/crud-util';
-import * as deepmerge from 'deepmerge';
+import deepmerge from 'deepmerge';
 
-import { CrudGlobalConfig } from '../interfaces';
+import { CrudGlobalConfig } from '../interfaces/index.js';
 
 export class CrudConfigService {
   static config: CrudGlobalConfig = {

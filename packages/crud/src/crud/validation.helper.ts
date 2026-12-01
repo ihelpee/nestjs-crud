@@ -1,14 +1,15 @@
+import { optionalRequire } from '../optional-require.js';
 import { ValidationPipe } from '@nestjs/common';
 import { isFalse, isNil } from '@ihelpee/crud-util';
-import { CreateManyDto, CrudOptions, MergedCrudOptions } from '../interfaces';
-import { safeRequire } from '../util';
-import { ApiProperty } from './swagger.helper';
-import { CrudValidationGroups } from '../constants';
+import { CreateManyDto, CrudOptions, MergedCrudOptions } from '../interfaces/index.js';
+import { safeRequire } from '../util.js';
+import { ApiProperty } from './swagger.helper.js';
+import { CrudValidationGroups } from '../constants.js';
 
 /** class-validator */
-const validator = safeRequire('class-validator', () => require('class-validator'));
+const validator = safeRequire('class-validator', () => optionalRequire('class-validator'));
 /** class-transformer */
-const transformer = safeRequire('class-transformer', () => require('class-transformer'));
+const transformer = safeRequire('class-transformer', () => optionalRequire('class-transformer'));
 
 class BulkDto<T> implements CreateManyDto<T> {
   bulk: T[];

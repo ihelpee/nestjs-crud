@@ -1,9 +1,9 @@
 import {
   QueryFields,
   QuerySort,
-} from '@ihelpee/crud-request/lib/types/request-query.types';
+} from '@ihelpee/crud-request';
 
-import { QueryFilterOption } from '../types';
+import { QueryFilterOption } from '../types/index.js';
 
 export interface QueryOptions {
   allow?: QueryFields;
@@ -17,6 +17,11 @@ export interface QueryOptions {
   cache?: number | false;
   alwaysPaginate?: boolean;
   softDelete?: boolean;
+  /**
+   * Permite que o cliente use `include_deleted=1` para listar registros apagados logicamente.
+   * Só tem efeito com `softDelete: true`. Padrão: `true`. Use `false` para bloquear (retorna 400).
+   */
+  allowIncludeDeleted?: boolean;
   useCursor?: boolean | string;
 }
 

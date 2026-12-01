@@ -14,10 +14,13 @@ import {
 import { isNil, isFunction, isArrayFull, hasLength } from '@ihelpee/crud-util';
 import { ClassTransformOptions } from 'class-transformer';
 
-import { CrudActions, PARSED_CRUD_REQUEST_KEY } from '../constants';
-import { CrudRequest, MergedCrudOptions } from '../interfaces';
-import { QueryFilterFunction } from '../types';
-import { CrudBaseInterceptor } from './crud-base.interceptor';
+import { CrudActions, PARSED_CRUD_REQUEST_KEY } from '../constants.js';
+import { CrudRequest, MergedCrudOptions } from '../interfaces/index.js';
+import { QueryFilterFunction } from '../types/index.js';
+import { CrudBaseInterceptor } from './crud-base.interceptor.js';
+
+// nome de campo seguro: identificador, opcionalmente com caminho por ponto (ex.: `company.name`)
+const SAFE_FIELD_REGEX = /^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$/;
 
 @Injectable()
 export class CrudRequestInterceptor
@@ -34,6 +37,8 @@ export class CrudRequestInterceptor
         const parser = RequestQueryParser.create();
 
         parser.parseQuery(req.query, crudOptions.operators?.custom);
+        // valida apenas a entrada do cliente, antes de mesclar filtros de auth/configuração
+        this.validateUserInput(parser, crudOptions.query || {});
 
         let auth = null;
         if (!isNil(ctrlOptions)) {
@@ -59,6 +64,62 @@ export class CrudRequestInterceptor
       throw error instanceof RequestQueryException
         ? new BadRequestException(error.message)
         : error;
+    }
+  }
+
+  /**
+   * Valida os campos enviados pelo cliente (filter, or, search, sort, fields):
+   * - o nome precisa ser um identificador seguro (sem espaços, aspas, operadores SQL, `$`);
+   * - campos simples precisam estar em `allow` (se definido) e fora de `exclude`.
+   * Campos relacionais (`a.b`) são validados pelo próprio ORM (relações permitidas).
+   */
+  protected validateUserInput(parser: RequestQueryParser, query: Record<string, any>) {
+    const deny = (msg: string): never => {
+      throw new RequestQueryException(msg);
+    };
+
+    const checkField = (field: unknown) => {
+      if (typeof field !== 'string' || !SAFE_FIELD_REGEX.test(field)) {
+        deny('Invalid field name');
+      }
+      const name = field as string;
+      if (name.includes('.')) {
+        return;
+      }
+      if (isArrayFull(query.exclude) && query.exclude.includes(name)) {
+        deny(`Field "${name}" is not allowed`);
+      }
+      if (isArrayFull(query.allow) && !query.allow.includes(name)) {
+        deny(`Field "${name}" is not allowed`);
+      }
+    };
+
+    const walkSearch = (node: any) => {
+      if (!node || typeof node !== 'object') {
+        return;
+      }
+      for (const key of Object.keys(node)) {
+        if (key.startsWith('$')) {
+          const value = node[key];
+          if (Array.isArray(value)) {
+            value.forEach(walkSearch);
+          } else if (value && typeof value === 'object') {
+            walkSearch(value);
+          }
+        } else {
+          checkField(key);
+        }
+      }
+    };
+
+    (parser.filter || []).forEach((f: any) => checkField(f.field));
+    (parser.or || []).forEach((f: any) => checkField(f.field));
+    (parser.sort || []).forEach((s: any) => checkField(s.field));
+    (parser.fields || []).forEach((f: any) => checkField(f));
+    walkSearch(parser.search);
+
+    if (query.allowIncludeDeleted === false && parser.includeDeleted === 1) {
+      deny('includeDeleted is not allowed');
     }
   }
 

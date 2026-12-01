@@ -1,7 +1,7 @@
 import { Type } from '@nestjs/common';
 import { OmitType, PartialType } from '@nestjs/swagger';
 import { randomUUID } from 'crypto';
-import type { DtoOptions } from '../interfaces';
+import type { DtoOptions } from '../interfaces/index.js';
 
 // this function is a hack to create a unique class name
 // this is needed because NestJS uses class prototype to store metadata

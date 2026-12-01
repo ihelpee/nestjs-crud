@@ -1,7 +1,7 @@
 import { ExecutionContext } from '@nestjs/common';
-import { R } from '../crud/reflection.helper';
-import { MergedCrudOptions } from '../interfaces';
-import { CrudActions } from '../constants';
+import { R } from '../crud/reflection.helper.js';
+import { MergedCrudOptions } from '../interfaces/index.js';
+import { CrudActions } from '../constants.js';
 
 export class CrudBaseInterceptor {
   protected getCrudInfo(context: ExecutionContext): {

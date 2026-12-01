@@ -1,4 +1,4 @@
-import { PolicyActions } from '../constants';
+import { PolicyActions } from '../constants/index.js';
 
 export const makePolicy =
   (action: PolicyActions) => (entity: string, entityId?: string | number) => {

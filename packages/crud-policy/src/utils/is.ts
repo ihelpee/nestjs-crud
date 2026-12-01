@@ -1,4 +1,4 @@
-import { PolicyActions } from '../constants';
+import { PolicyActions } from '../constants/index.js';
 
 export const isReadAction = (action: PolicyActions) => action === PolicyActions.Read;
 

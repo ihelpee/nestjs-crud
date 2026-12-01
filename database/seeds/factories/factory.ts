@@ -30,7 +30,8 @@ export const createUser = (companyId: number, projectId: number, profileId: numb
 });
 
 export const createLicense = () => ({
-  name: faker.lorem.word({ length: 32 }),
+  // faker 10 não tem palavras de tamanho exato 32; limita ao tamanho da coluna
+  name: faker.lorem.word().slice(0, 32),
 });
 
 export const createUserLicense = (userId: number, licenseId: number) => ({

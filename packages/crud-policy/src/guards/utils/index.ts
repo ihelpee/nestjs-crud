@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import type { PolicyGuardOpts } from '../../types';
-import { createRequestEntityIdGetter } from '../../utils/get-relevant-id';
-import { BasePolicyGuard } from '../BasePolicyGuard';
+import type { PolicyGuardOpts } from '../../types/index.js';
+import { createRequestEntityIdGetter } from '../../utils/get-relevant-id.js';
+import { BasePolicyGuard } from '../BasePolicyGuard.js';
 
 export const createGetAndValidateResourceId = (
   opts: Pick<PolicyGuardOpts, 'extractors'>,
@@ -17,7 +17,7 @@ export const createGetAndValidateResourceId = (
 };
 
 export const createPolicyGuard = (
-  opts: Pick<PolicyGuardOpts, 'extractors' | 'userPolicyField'>,
+  opts: Pick<PolicyGuardOpts, 'extractors' | 'userPolicyField' | 'defaultDeny'>,
 ) => {
   @Injectable()
   class PolicyGuard extends BasePolicyGuard {

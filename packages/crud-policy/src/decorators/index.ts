@@ -1,7 +1,7 @@
 import { applyDecorators, SetMetadata, UseGuards } from '@nestjs/common';
-import { POLICY_NAME_METADATA, PolicyActions } from '../constants';
-import type { PolicyGuardOpts, Policy } from '../types';
-import { createPolicyGuard } from '../guards/utils';
+import { POLICY_NAME_METADATA, PolicyActions } from '../constants/index.js';
+import type { PolicyGuardOpts, Policy } from '../types/index.js';
+import { createPolicyGuard } from '../guards/utils/index.js';
 import { BaseRouteName } from '@ihelpee/crud';
 
 export const Policies = (...policies: Policy[]) =>

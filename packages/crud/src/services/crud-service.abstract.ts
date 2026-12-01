@@ -8,7 +8,7 @@ import {
   CrudRequestOptions,
   GetManyDefaultResponse,
   QueryOptions,
-} from '../interfaces';
+} from '../interfaces/index.js';
 
 export abstract class CrudService<T, DTO = T> {
   abstract getMany(req: CrudRequest): Promise<GetManyDefaultResponse<T> | T[]>;

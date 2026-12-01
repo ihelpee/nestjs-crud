@@ -12,14 +12,14 @@ import {
   CreateQueryParams,
   CustomOperators,
   RequestQueryBuilderOptions,
-} from './interfaces';
+} from './interfaces/index.js';
 import {
   validateCondition,
   validateFields,
   validateJoin,
   validateNumeric,
   validateSort,
-} from './request-query.validator';
+} from './request-query.validator.js';
 import {
   QueryFields,
   QueryFilter,
@@ -29,7 +29,7 @@ import {
   QuerySort,
   QuerySortArr,
   SCondition,
-} from './types';
+} from './types/index.js';
 
 // tslint:disable:variable-name ban-types
 export class RequestQueryBuilder {

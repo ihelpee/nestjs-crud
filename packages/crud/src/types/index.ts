@@ -1,8 +1,8 @@
 import {
   QueryFilter,
   SCondition,
-} from '@ihelpee/crud-request/lib/types/request-query.types';
-import { getRouteSchema } from '../constants';
+} from '@ihelpee/crud-request';
+import { getRouteSchema } from '../constants.js';
 
 export type BaseRoute = ReturnType<typeof getRouteSchema>[number];
 

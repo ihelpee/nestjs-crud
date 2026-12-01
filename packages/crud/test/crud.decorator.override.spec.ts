@@ -1,4 +1,4 @@
-import * as request from 'supertest';
+import request from 'supertest';
 import { Test } from '@nestjs/testing';
 import { Controller, INestApplication } from '@nestjs/common';
 import { APP_FILTER } from '@nestjs/core';
@@ -121,9 +121,12 @@ describe('#crud', () => {
       });
       it('should return swagger response ok', () => {
         const response = Swagger.getResponseOk(TestController.prototype.getMany);
+        // Swagger >= 4 (formato atual): resposta com schema `oneOf` (ver createResponseMeta)
         const expected = {
           '200': {
-            type: expect.any(Function),
+            schema: {
+              oneOf: expect.any(Array),
+            },
           },
         };
         expect(response).toMatchObject(expected);

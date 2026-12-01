@@ -1,21 +1,40 @@
-import { CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
+import {
+  CanActivate,
+  ExecutionContext,
+  ForbiddenException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { POLICY_NAME_METADATA } from '../constants';
-import type { PolicyGuardOpts, Policy } from '../types';
-import { validatePolicies } from '../utils/validate';
-import { createGetAndValidateResourceId } from './utils';
+import { POLICY_NAME_METADATA } from '../constants/index.js';
+import type { PolicyGuardOpts, Policy } from '../types/index.js';
+import { validatePolicies } from '../utils/validate.js';
+import { createGetAndValidateResourceId } from './utils/index.js';
 
 export class BasePolicyGuard implements CanActivate {
   constructor(
     public reflector: Reflector,
-    public opts: Pick<PolicyGuardOpts, 'extractors' | 'userPolicyField'>,
+    public opts: Pick<PolicyGuardOpts, 'extractors' | 'userPolicyField' | 'defaultDeny'>,
   ) {}
 
   public canActivate(context: ExecutionContext): Promise<boolean> | boolean {
     const requiredPolicies = this.getRequiredPolicies(context);
 
     if (!requiredPolicies) {
+      // sem @Policies(): negado por padrão (fail-closed), a menos que defaultDeny seja false
+      if (this.opts.defaultDeny === false) {
+        return true;
+      }
+      throw new ForbiddenException();
+    }
+
+    // @Policies() explícito (sem políticas) = rota pública
+    if (requiredPolicies.length === 0) {
       return true;
+    }
+
+    const { user } = context.switchToHttp().getRequest();
+    if (!user) {
+      throw new UnauthorizedException();
     }
 
     const isAllowed = this.hasCorrectPolicies(context);

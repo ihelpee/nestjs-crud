@@ -2,9 +2,20 @@
   "name": "@ihelpee/crud-request",
   "description": "NestJs CRUD for RESTful APIs - request query builder",
   "version": "2.5.1",
-  "license": "GPL-3.0",
+  "type": "module",
   "main": "lib/index.js",
-  "typings": "lib/index.d.ts",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "license": "GPL-3.0",
+  "engines": {
+    "node": ">=22.12"
+  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

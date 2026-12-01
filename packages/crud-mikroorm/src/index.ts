@@ -1,1 +1,1 @@
-export * from './mikroorm-crud.service';
+export * from './mikroorm-crud.service.js';

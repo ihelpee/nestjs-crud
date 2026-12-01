@@ -5,7 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { Crud } from '@ihelpee/crud';
 import { RequestQueryBuilder } from '@ihelpee/crud-request';
-import * as request from 'supertest';
+import request from 'supertest';
 import { Company } from '../../../integration/crud-typeorm/companies';
 import { Device } from '../../../integration/crud-typeorm/devices';
 import { isPg, postgresConfig, mySqlConfig } from '../../../database';

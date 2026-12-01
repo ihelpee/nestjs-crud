@@ -14,9 +14,9 @@ import {
 } from 'class-transformer';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { CrudBaseInterceptor } from './crud-base.interceptor';
-import { CrudActions } from '../constants';
-import { SerializeOptions } from '../interfaces';
+import { CrudBaseInterceptor } from './crud-base.interceptor.js';
+import { CrudActions } from '../constants.js';
+import { SerializeOptions } from '../interfaces/index.js';
 
 const actionToDtoNameMap: {
   [key in CrudActions]: keyof SerializeOptions;

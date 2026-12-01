@@ -1,4 +1,4 @@
-import { BaseRouteName, OVERRIDE_METHOD_METADATA } from '../constants';
+import { BaseRouteName, OVERRIDE_METHOD_METADATA } from '../constants.js';
 
 export const Override =
   (name?: BaseRouteName | keyof typeof BaseRouteName) =>
