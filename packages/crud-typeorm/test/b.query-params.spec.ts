@@ -191,6 +191,13 @@ describe('#crud-typeorm', () => {
       constructor(public service: NotesService) {}
     }
 
+    // ids sorteados podem já ter sido apagados por outros testes (FK): usa uma empresa existente
+    const existingCompanyId = async (): Promise<number> => {
+      const res = await request(server).get('/companies');
+      const rows = Array.isArray(res.body) ? res.body : res.body.data;
+      return rows[0].id;
+    };
+
     beforeAll(async () => {
       const fixture = await Test.createTestingModule({
         imports: [
@@ -277,7 +284,7 @@ describe('#crud-typeorm', () => {
           await request(server)
             .post('/projects')
             .send({
-              companyId: faker.number.int({ min: 1, max: 50 }),
+              companyId: await existingCompanyId(),
               name: `${projectName}${i}`,
             })
             .expect(201);
@@ -568,7 +575,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects2')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
           })
           .expect(201);
@@ -585,7 +592,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects2')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
           })
           .expect(201);
@@ -602,7 +609,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects2')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
           })
           .expect(201);
@@ -619,7 +626,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects2')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
           })
           .expect(201);
@@ -636,7 +643,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects2')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
           })
           .expect(201);
@@ -653,7 +660,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects2')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
           })
           .expect(201);
@@ -672,7 +679,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects2')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
           })
           .expect(201);
@@ -689,7 +696,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects2')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
           })
           .expect(201);
@@ -710,7 +717,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects2')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
           })
           .expect(201);
@@ -792,7 +799,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects2')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
           })
           .expect(201);
@@ -814,7 +821,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects3')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
             isActive: false,
           })
@@ -839,7 +846,7 @@ describe('#crud-typeorm', () => {
 
         const resp = await request(server)
           .post('/projects4')
-          .send({ companyId: faker.number.int({ min: 1, max: 50 }), name: projectName })
+          .send({ companyId: await existingCompanyId(), name: projectName })
           .expect(201);
 
         const query = qb.search({ name: projectName }).query();
@@ -863,7 +870,7 @@ describe('#crud-typeorm', () => {
         const resp = await request(server)
           .post('/projects4')
           .send({
-            companyId: faker.number.int({ min: 1, max: 50 }),
+            companyId: await existingCompanyId(),
             name: projectName,
           })
           .expect(201);
@@ -879,7 +886,7 @@ describe('#crud-typeorm', () => {
 
         await request(server)
           .post('/projects4')
-          .send({ companyId: faker.number.int({ min: 1, max: 50 }), name: projectName })
+          .send({ companyId: await existingCompanyId(), name: projectName })
           .expect(201);
 
         const query = qb.search({ name: { $neL: `${projectName}1` } }).query();
@@ -894,7 +901,7 @@ describe('#crud-typeorm', () => {
           await request(server)
             .post('/users')
             .send({
-              companyId: faker.number.int({ min: 1, max: 50 }),
+              companyId: await existingCompanyId(),
               isActive: faker.datatype.boolean(),
               email: `${uniquePrefix}${faker.internet.email()}`,
               name: {
@@ -947,7 +954,7 @@ describe('#crud-typeorm', () => {
           await request(server)
             .post('/users')
             .send({
-              companyId: faker.number.int({ min: 1, max: 50 }),
+              companyId: await existingCompanyId(),
               isActive: faker.datatype.boolean(),
               email: `foobar${uniqueMiddle}${faker.internet.email()}`,
               name: {
@@ -977,7 +984,7 @@ describe('#crud-typeorm', () => {
           await request(server)
             .post('/users')
             .send({
-              companyId: faker.number.int({ min: 1, max: 50 }),
+              companyId: await existingCompanyId(),
               isActive: faker.datatype.boolean(),
               email: `foobar${uniqueMiddle}${faker.internet.email()}`,
               name: {
@@ -1040,7 +1047,7 @@ describe('#crud-typeorm', () => {
 
         const resp = await request(server)
           .post('/projects4')
-          .send({ companyId: faker.number.int({ min: 1, max: 50 }), name: projectName })
+          .send({ companyId: await existingCompanyId(), name: projectName })
           .expect(201);
 
         const query = qb.search({ name: { $customEqual: projectName } }).query();
@@ -1055,7 +1062,7 @@ describe('#crud-typeorm', () => {
           await request(server)
             .post('/projects4')
             .send({
-              companyId: faker.number.int({ min: 1, max: 50 }),
+              companyId: await existingCompanyId(),
               name: `${projectName}${i}`,
             })
             .expect(201);
