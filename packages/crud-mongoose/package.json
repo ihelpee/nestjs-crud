@@ -1,7 +1,7 @@
 {
   "name": "@ihelpee/crud-mongoose",
   "description": "NestJs CRUD for RESTful APIs - Mongoose",
-  "version": "2.5.2",
+  "version": "2.5.3",
   "license": "GPL-3.0",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
@@ -43,10 +43,11 @@
   },
   "peerDependencies": {
     "@nestjs/mongoose": "^9.0.0 || ^10.0.0",
-    "mongoose": "^7.0.0 || ^8.0.0"
+    "mongoose": "^7.0.0 || ^8.0.0",
+    "@nestjs/common": "^11.0.0"
   },
   "devDependencies": {
-    "@ihelpee/crud": "^2.5.2",
+    "@ihelpee/crud": "^2.5.3",
     "@nestjs/mongoose": "^10.0.0",
     "@nestjs/testing": "^11.1.14",
     "@types/jest": "^30.0.0",
@@ -56,6 +57,8 @@
   },
   "dependencies": {
     "@nestjs/mongoose": "^10.0.0",
-    "mongoose": "^8.24.7"
+    "mongoose": "^8.24.7",
+    "@ihelpee/crud": "^2.5.3",
+    "@ihelpee/crud-request": "^2.5.3"
   }
 }
