@@ -53,5 +53,9 @@
   "scripts": {
     "build": "npx tsc -b"
   },
-  "gitHead": "fc5f01a8facd35d47b91f5164849303c7bf498c2"
+  "gitHead": "fc5f01a8facd35d47b91f5164849303c7bf498c2",
+  "peerDependencies": {
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0"
+  }
 }

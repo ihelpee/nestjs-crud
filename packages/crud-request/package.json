@@ -62,5 +62,8 @@
     "@ihelpee/crud-util": "^3.0.0",
     "qs": "^6.8.0"
   },
-  "gitHead": "fc5f01a8facd35d47b91f5164849303c7bf498c2"
+  "gitHead": "fc5f01a8facd35d47b91f5164849303c7bf498c2",
+  "peerDependencies": {
+    "class-transformer": "*"
+  }
 }
