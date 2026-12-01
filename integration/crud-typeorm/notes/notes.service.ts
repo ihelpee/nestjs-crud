@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { TypeOrmCrudService } from '../../../packages/crud-typeorm/src';
+import { TypeOrmCrudService } from '@ihelpee/crud-typeorm';
 
 import { Note } from './note.entity';
 
