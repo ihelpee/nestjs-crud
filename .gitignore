@@ -22,3 +22,6 @@ packages/**/lib
 packages/**/tsconfig.tsbuildinfo
 .env!
 /ihelpee_crud.sqlite3
+
+# worktrees de trabalho, um por tarefa (Prumo)
+.worktrees/
