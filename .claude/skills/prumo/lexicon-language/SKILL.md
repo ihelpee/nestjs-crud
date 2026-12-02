@@ -4,7 +4,7 @@ description: Write intents in English with short sentences and one instruction p
 allowed-reads: [".prumo/intent/**",".prumo/idea/**",".prumo/lexicon/dictionary.jsonl",".prumo/lexicon/**"]
 forbidden-reads: ["src/**","oracle/**"]
 emits: ["intent text in English (no verdict of its own)"]
-gate: "prumo lexicon check"
+gate: "prumo plugin lexicon check"
 ---
 
 <!--
@@ -28,8 +28,8 @@ Write intents in English with short sentences and one instruction per sentence. 
 2. Put names that must not be translated (commands, file paths, identifiers, rule ids, product names) in backticks, or in a fenced block for several lines. The checks skip that text, and a translation keeps it unchanged.
 3. Keep each sentence to one instruction. Keep descriptive sentences at 25 words or fewer and procedural sentences at 20 or fewer.
 4. Use the approved terms in .prumo/lexicon/dictionary.jsonl. Propose new terms to the owner; never apply a proposed term as approved.
-5. Run `prumo lexicon check` and fix the findings it reports. Do not claim the text passes any standard; the gate decides.
+5. Run `prumo plugin lexicon check` and fix the findings it reports. Do not claim the text passes any standard; the gate decides.
 
 ## Gate
-- **Enforced Gate:** `prumo lexicon check`
+- **Enforced Gate:** `prumo plugin lexicon check`
 - Run the gate with MCP tool `prumo_gate` to verify invariants and Oracle Independence Index (OII). Use `npx prumo gate` only when MCP is unavailable.

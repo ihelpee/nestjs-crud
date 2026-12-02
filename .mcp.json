@@ -7,7 +7,7 @@
         "const{createRequire}=require(\"module\");createRequire(process.env.PRUMO_ROOT+\"/no-op.js\")(\"@ihelpee-ai/prumo/mcp-entry\")"
       ],
       "env": {
-        "PRUMO_ROOT": "/Volumes/dev/ihelpee/nestjs-crud"
+        "PRUMO_ROOT": "/Volumes/dev/ihelpee/nestjs-crud/.claude/worktrees/harness-sync"
       }
     }
   }

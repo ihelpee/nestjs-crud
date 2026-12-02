@@ -40,7 +40,6 @@
   ],
   "devDependencies": {
     "@faker-js/faker": "10.5.0",
-    "@ihelpee-ai/prumo": "^0.20.0-rc.14",
     "@mikro-orm/cli": "6.6.20",
     "@mikro-orm/core": "6.6.20",
     "@mikro-orm/postgresql": "6.6.20",

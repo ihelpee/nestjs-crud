@@ -31,7 +31,7 @@ Write the intent that an idea produces, in English ASD-STE100, linked by from-id
 5. If the linked intent has a seal, keep the new file as a new version (-vN). Never edit the sealed file.
 6. Write only affirmations of what holds now. Superseded decisions, strikethroughs, amendment chains and checklists are history: they stay in the idea, never in the intent.
 7. For each rule, state the current behavior in one sentence, with an example and a counterexample. Do not write "amended by" or "superseded by" in the intent.
-8. Run `prumo lexicon fix --file <path>` after writing the intent draft to apply deterministic fixes before editing remaining semantic findings.
+8. Run `prumo plugin lexicon fix --file <path>` after writing the intent draft to apply deterministic fixes before editing remaining semantic findings.
 9. Stop and ask the owner before sealing anything. A seal is never inferred.
 
 ## Gate

@@ -1,10 +1,10 @@
 ---
 name: prumo/flow-orchestrator
 description: Conduct the end-to-end orientation flow over committed state: evaluate the stage from real discovery signals, then drive the three conduction gaps — Prompt Zero (locate before asking, single invitation, zero technical questions), the on-demand derived plan (short advance, no persistent planner), and the per-profile evidence package (presentation only; the verdict is echoed from the gate, never recomputed).
-allowed-reads: [".prumo/**","src/**","docs/**","public/docs/**"]
+allowed-reads: [".prumo/**","src/**","docs/**"]
 forbidden-reads: []
 emits: ["orientation view (read-only; never persisted)"]
-gate: "prumo guide"
+gate: "prumo status"
 ---
 
 <!--
@@ -20,7 +20,7 @@ Conduct the end-to-end orientation flow over committed state: evaluate the stage
 
 ## Guardrails
 - **Forbidden Reads:** None (Anchor unit)
-- **Allowed Reads:** `.prumo/**`, `src/**`, `docs/**`, `public/docs/**`
+- **Allowed Reads:** `.prumo/**`, `src/**`, `docs/**`
 - **Rationale:** The flow needs a conductor that locates state before asking, derives a short-step plan on demand, and presents the gate verdict per profile. It must never become a second interviewer, never emit technical questions, never auto-execute, and never assert a verdict of its own (P8/L5).
 
 ## Workflow
@@ -33,5 +33,5 @@ Conduct the end-to-end orientation flow over committed state: evaluate the stage
 7. Name the next command (gate, interview, harness sync when available); never auto-execute without human confirmation.
 
 ## Gate
-- **Enforced Gate:** `prumo guide`
+- **Enforced Gate:** `prumo status`
 - Run the gate with MCP tool `prumo_gate` to verify invariants and Oracle Independence Index (OII). Use `npx prumo gate` only when MCP is unavailable.

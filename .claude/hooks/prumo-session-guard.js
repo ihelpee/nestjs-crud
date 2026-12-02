@@ -175,14 +175,18 @@ const READ_TOOLS = new Set([
 
 const MUTATION_TOOLS = new Set(['Write', 'StrReplace', 'ApplyPatch', 'Delete', 'EditNotebook']);
 
+/**
+ * Issue #139: Prumo's own setup commands must work from the main checkout, otherwise the
+ * guard blocks the very commands that install it. They write only Prumo configuration.
+ */
 const SESSION_BOOTSTRAP =
-  /(?:^|\s|;|&&|\|\|)(?:npx\s+)?prumo\s+session\s+(?:start|resume)\b/;
+  /^(?:(?:npx|pnpm\s+(?:exec|dlx)|yarn|bunx)\s+(?:--no-install\s+|-y\s+)?)?(?:@ihelpee-ai\/)?prumo(?:@\S+)?\s+(?:session\s+(?:start|resume)|begin|setup|init|interview|harness\s+sync|gaps|doctor)\b/;
 
 const MUTATING_SHELL =
   /\b(git\s+(?:commit|push|add|reset|checkout|merge|rebase|cherry-pick)|pnpm\s+(?:install|add|remove|update)|npm\s+(?:install|ci|add|uninstall)|yarn\s+(?:add|install)|rm\s+(-rf?\s+)?[^\s;|&]*\/?src\b|\btee\s+[^\s;|&]+\s*>|cargo\s+install\b|pip\s+install\b)/;
 
 const INSPECTION_SEGMENT =
-  /^(?:git\s+(?:status|log|diff|show|branch|rev-parse|remote|fetch)\b|ls\b|pwd\b|which\b|tea\b|npx\s+prumo\s+(?:status|gate|orient|skills)\b|prumo\s+(?:status|gate|orient|skills)\b|node\s+(?:--check\s+)?\.?\.?\/?(?:packages\/core\/assets\/session\/)?prumo-session-guard(?:\.js|cjs)?\b|cat\b|head\b|tail\b|sed\s+-n\b|awk\b|find\b|rg\b|grep\b)/;
+  /^(?:cd\b|git\s+(?:status|log|diff|show|branch|rev-parse|remote|fetch)\b|ls\b|pwd\b|which\b|tea\b|npx\s+prumo\s+(?:status|gate|report|skills)\b|prumo\s+(?:status|gate|report|skills)\b|node\s+(?:--check\s+)?\.?\.?\/?(?:packages\/core\/assets\/session\/)?prumo-session-guard(?:\.js|cjs)?\b|cat\b|head\b|tail\b|sed\s+-n\b|awk\b|find\b|rg\b|grep\b)/;
 
 function shellSegments(cmd) {
   return String(cmd || '')
@@ -245,8 +249,11 @@ const RELAXED_START_HINT = [
 const DENY_MUTATION =
   'Mutação fora da worktree isolada não permitida. Use `prumo session start` / `resume`.';
 
-const DENY_SHELL =
-  'Shell mutável fora da worktree isolada não permitida. Inspeção, `tea`, `git status/log/diff` e `prumo session start|resume` são permitidos.';
+const DENY_SHELL = [
+  'Shell mutável fora da worktree isolada não permitida.',
+  'Permitidos aqui: inspeção, `tea`, `git status/log/diff`, `prumo setup|interview|harness sync` e `prumo session start|resume`.',
+  'Próximo passo: `npx prumo session start --host <host> --task <tarefa>` e continue dentro da worktree criada.',
+].join('\n');
 
 const DENY_SIDE_EFFECT =
   'Ferramenta com efeitos colaterais bloqueada fora da worktree. Entre na WT com `prumo session resume`.';
